@@ -56,6 +56,9 @@ class Uploads extends BaseController
      */
     public function upload()
     {
+        if (empty(session('admin_id'))) {
+            return json(['state' => 200, 'message' => '不允许','result' => '']);
+        }
         if (!in_array($this->up_type, $this->allow_type)) {
             return json(['code' => 400, 'message' => '不允许目录']);
         }
@@ -124,6 +127,9 @@ class Uploads extends BaseController
      */
     public function cropper()
     {
+        if (empty(session('admin_id'))) {
+            return json(['state' => 200, 'message' => '不允许','result' => '']);
+        }
         if ($this->up_type != 'avatar') {
             return json(['state' => 200, 'message' => '不允许目录','result' => '']);
         }
